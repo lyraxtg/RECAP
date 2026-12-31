@@ -22,6 +22,7 @@ models = [
     "imageio",
     "imageio-ffmpeg",
 ]
+eval = ["pyiqa==0.1.12"]
 
 [tool.setuptools]
 packages = ["recap", "recap.kernels", "recap.models", "recap.sparse"]

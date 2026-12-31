@@ -56,6 +56,7 @@ recap/
 └── profiles/       # fixed settings of each preset
 configs/            # operating points (B, tau_pred, tau_detail) per model and preset
 scripts/            # one inference script per model
+eval/               # generation and evaluation
 ```
 
 ## Setup
@@ -102,6 +103,45 @@ Each config sets the operating point `B`, `tau_pred` and `tau_detail`:
 To use RECAP in your own diffusers pipeline, call
 `session = recap.install(pipe, recap.load_config(path))` once and `session.reset()` before
 each sample, as the scripts do.
+
+### Evaluation
+
+**1. Prompts.** Download the [VBench augmented prompts](https://github.com/Vchitect/VBench/tree/45938148fff724f21781868796429ea317ecad3c/prompts/augmented_prompts):
+`all_dimension_longer.txt` for CogVideoX-1.5 and Wan2.1, and `hunyuan_all_dimension.txt`
+for HunyuanVideo.
+
+```bash
+pip install -e '.[models,eval]'
+bash eval/download_prompts.sh
+```
+
+**2. Generation.** Run the dense reference once per model, then any preset:
+
+```bash
+python eval/generate.py --model-path /path/to/cogvideox1.5-5b \
+  --config configs/cogvideox1.5_normal_fast.json --dense --out runs/cog_dense
+python eval/generate.py --model-path /path/to/cogvideox1.5-5b \
+  --config configs/cogvideox1.5_normal_fast.json --out runs/cog_normal_fast
+```
+
+For Wan2.1 or HunyuanVideo, pass its checkpoint and one of its configs, such as
+`configs/wan2.1-1.3b_fast.json` or `configs/hunyuan_fast.json`. The config selects the
+model, its prompt file and its generation settings, and `--dense` uses only its model.
+
+Each prompt writes `frames/*.png`, `video.mp4` and `record.json` (prompt, seed, latency)
+to `<out>/<index>/`. All prompts run by default. `--indices 0-99` selects a subset,
+`--shard k/n` splits the prompts across `n` GPUs, and finished prompts are skipped.
+Generate the dense and RECAP runs on the same GPU type, because the seeded initial noise
+depends on the GPU.
+
+**3. Evaluation.**
+
+```bash
+python eval/fidelity.py --dense runs/cog_dense --method runs/cog_normal_fast
+```
+
+This saves per-video scores to
+`runs/cog_normal_fast/fidelity.json`.
 
 ## Results
 
