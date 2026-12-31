@@ -1,8 +1,8 @@
-# RECAP: Reciprocal Sparse Attention and Hierarchical Caching for Efficient Video Diffusion
+# [ICLR'27] RECAP: Reciprocal Sparse Attention and Hierarchical Caching for Efficient Video Diffusion
 
 [Tiange Xu](https://openreview.net/profile?id=~Tiange_Xu1), [Kai Liu](https://openreview.net/profile?id=~Kai_Liu21), [Linghe Kong](https://openreview.net/profile?id=~Linghe_Kong1), and [Yulun Zhang](https://openreview.net/profile?id=~Yulun_Zhang1)
 
-"RECAP: Reciprocal Sparse Attention and Hierarchical Caching for Efficient Video Diffusion", arXiv 2026
+"RECAP: Reciprocal Sparse Attention and Hierarchical Caching for Efficient Video Diffusion", ICLR 2027
 
 <div>
 <a href="https://arxiv.org/abs/2610.26244">
